@@ -1,6 +1,6 @@
 ---
 title: "Defending Your Own Website with Non-Recursive Zip Bombs: A Developer's Field Notes"
-description: "How I used non-recursive zip bombs and honeypot endpoints to waste malicious scanners' resources after seeing constant .env, LLM-key, and .git probes in my own logs."
+description: "Exploring how non-recursive zip bombs and honeypot endpoints can counter malicious scanners probing for .env, API keys, and .git metadata in web server logs."
 publishDate: 2026-11-29
 category: "Cyber Security"
 tags:
@@ -33,7 +33,7 @@ The file `logs-2026-11-01T14_15_36.375Z.json` showed otherwise. In less than fiv
 
 None of these paths exist on the site, so they returned 404s. However, logging and serving constant probes still consumes bandwidth and storage.
 
-To increase the cost of automated scanning against non-existent paths, I turned to non-recursive zip bombs.
+Seeing these relentless probes led me down a rabbit hole of active defense strategies, which is how I discovered using non-recursive zip bombs as an HTTP tarpit.
 
 ---
 
@@ -204,15 +204,15 @@ sequenceDiagram
 
 ---
 
-## Deployed Setup
+## Designing a Defensive Architecture
 
-On this Astro blog, the deployment uses a split strategy:
+For static sites running on modern edge platforms like Cloudflare, a practical implementation strategy combines build-time traps with edge routing:
 
-1. **Build-time decoys:** A build script outputs fake `.env` and `sftp-config.json` files containing decoy credentials.
-2. **Edge middleware:** A Cloudflare Worker intercepts requests for `/.env`, `/.git`, `/.aws`, `/wp-config`, and `/backup.sql`, returning a 300-byte non-recursive zip bomb.
-3. **Logging:** Hits on trapped paths are logged with source IP, user agent, and path to track scan activity.
+1. **Build-time decoys:** A build script outputs fake files (such as `sftp-config.json` or `.env.example`) containing decoy credentials to stall basic scanners without requiring dynamic logic.
+2. **Edge middleware tarpits:** A Cloudflare Worker or edge function intercepts requests matching high-value trap patterns (`/.env`, `/.git`, `/.aws`, `/wp-config.php`, `/backup.sql`) and returns a pre-generated, 300-byte non-recursive zip bomb with a `Content-Type: application/zip` header before traffic reaches the origin.
+3. **Telemetry and logging:** Trapped requests record the source IP, user agent, and queried path to track ongoing reconnaissance patterns.
 
-Overall scan volume does not drop immediately because automated scanners run continuously, but the workload shifts: the edge serves small cached payloads, leaving the client to handle the resulting decompression load.
+While an HTTP tarpit does not stop scanning immediately because automated bots crawl continuously, the resource trade-off changes: the edge server returns a lightweight cached response, leaving the scanner to handle the decompression burden.
 
 ---
 
