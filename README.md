@@ -19,7 +19,7 @@ Editorial portfolio and article platform built with Astro and Tailwind CSS. The 
 - Interactive Mermaid.js diagram rendering with automated dark theme support via `astro-mermaid`.
 - Interactive media zoom viewer for article images, hero images, and Mermaid.js diagrams with pan, multi-touch pinch, wheel zoom, and keyboard navigation.
 - KaTeX mathematical expression rendering via `remark-math` and `rehype-katex`.
-- Article listing page with SEO-friendly URL path-based pagination (`/articles/page/2/`, `/articles/page/3/`, 12 per page) and instant client-side search with thumbnails and highlighted matches.
+- Article listing page with SEO-friendly URL path-based pagination (`/articles/page/2/`, `/articles/page/3/`, etc., 12 per page) and instant client-side search with thumbnails and highlighted matches.
 - Article detail pages with optimized images, canonical metadata, Open Graph tags, and structured data.
 - Structured JSON-LD schemas (`Person`, `WebSite`, `ProfilePage`, `BlogPosting`) with cross-linking between articles and the portfolio author.
 - Full-text RSS feed (`/rss.xml`) and agentic LLM crawler discovery file (`/llms.txt`).
@@ -29,7 +29,7 @@ Editorial portfolio and article platform built with Astro and Tailwind CSS. The 
 
 | Area | Choice |
 |------|--------|
-| Framework | [Astro](https://astro.build/) 7.3 (with experimental incremental static builds) |
+| Framework | [Astro](https://astro.build/) 7.4 (with experimental incremental static builds) |
 | Styling | [Tailwind CSS](https://tailwindcss.com/) 3.x |
 | Content | Astro content collections |
 | Diagrams | [Mermaid.js](https://mermaid.js.org/) via [`astro-mermaid`](https://www.npmjs.com/package/astro-mermaid) |
@@ -44,7 +44,7 @@ Editorial portfolio and article platform built with Astro and Tailwind CSS. The 
 
 ### Prerequisites
 
-- Node.js 18+ recommended
+- Node.js 22+ recommended
 - pnpm
 
 ### Install
@@ -103,7 +103,7 @@ For the full publishing workflow, authoring rules, and recommended patterns, see
 - `/` homepage and portfolio sections
 - `/projects/` projects archive
 - `/articles/` article index (first page, 12 articles per page)
-- `/articles/page/[number]/` paginated article listings (pages 2 and 3; older page numbers return the 404 page)
+- `/articles/page/[number]/` paginated article listings (pages 2+; invalid or out-of-range page numbers redirect to `/articles/`)
 - `/404` custom not-found page
 - `/articles/search.json` generated fuzzy search index
 - `/articles/[slug]/` individual article pages
@@ -129,18 +129,21 @@ Article pages add article-specific metadata and schema automatically from markdo
 ├── CHANGELOG.md              # Version and release log
 ├── README.md                 # Project documentation
 ├── astro.config.mjs          # Astro & integration configuration
+├── wrangler.toml             # Cloudflare Workers static assets config
 ├── public/
 │   └── robots.txt
 ├── src/
-│   ├── assets/blog/          # Local blog artwork
+│   ├── assets/
+│   │   ├── articles/         # Inline article figures and diagrams
+│   │   └── blog/             # Local blog hero artwork
 │   ├── components/           # Portfolio and article UI
 │   ├── content/
-│   │   ├── blog/             # Markdown articles
-│   │   └── config.ts         # Content collection schema
+│   │   └── blog/             # Markdown and MDX articles
+│   ├── content.config.ts     # Content collection schema
 │   ├── layouts/              # Shared page shell and SEO
 │   ├── lib/                  # Blog helpers
 │   ├── pages/
-│   │   ├── articles/         # Article index and slug routes
+│   │   ├── articles/         # Article index, search index, and slug routes
 │   │   ├── index.astro
 │   │   └── sitemap.xml.ts
 │   └── styles/
@@ -160,17 +163,19 @@ The project builds to `dist/` and can be deployed to any static host. Keep the `
 pnpm exec wrangler login
 ```
 
-2. Deploy the site:
+2. Build and deploy the site:
 
 ```bash
-pnpm exec wrangler deploy
+pnpm deploy
 ```
+
+(`pnpm deploy` runs `pnpm build && pnpm exec wrangler deploy`.)
 
 ## Status
 
 The current site state includes:
 
-- current release version: **v1.8.0**
+- current release version: **v1.8.1**
 - Manual Page redesign applied across all pages, with light, dark, and system themes
 - SEO & technical authority optimization in place (JSON-LD schemas, OG cards, RSS feed, llms.txt)
 - markdown article publishing in place

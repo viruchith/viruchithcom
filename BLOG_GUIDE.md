@@ -52,9 +52,9 @@ draft: false
 
 ## Astro Features Already Wired In
 
-The current implementation gives you these Astro capabilities without extra work (Astro 7.2, Vite 8, Sätteri Rust markdown processor, incremental static builds):
+The current implementation gives you these Astro capabilities without extra work (Astro 7.4, Vite 8, `@astrojs/mdx`, and incremental static builds):
 
-- **Content collections**: Posts are type-checked through `src/content.config.ts`.
+- **Content collections**: Posts (`.md` and `.mdx`) are type-checked through `src/content.config.ts`.
 - **Incremental static builds**: Routes reuse cached HTML via `cacheKey: post.digest` unless content or layouts change.
 - **Static routes**: Each markdown file generates an article page at `/articles/[slug]/`.
 - **Mermaid diagrams**: Render interactive architecture diagrams, flowcharts, and sequence charts via `astro-mermaid`.
@@ -75,7 +75,8 @@ src/
   assets/
     blog/
       building-resilient-java-apis.svg
-      building-resilient-java-apis-architecture.png
+    articles/
+      building-resilient-java-apis-architecture.webp
 ```
 
 Recommended practices:
@@ -165,26 +166,26 @@ $$
 
 There are two good options depending on whether you are writing plain markdown (`.md`) or component-enabled markdown (`.mdx`).
 
-### Option 1: Plain markdown (`.md`) using `public/` assets
+### Option 1: Plain markdown (`.md`) using `src/assets/articles/`
 
-This is the simplest and recommended default for inline article images.
+This is the simplest and recommended default for inline article images so Astro optimizes them with `astro:assets` (responsive `srcset`, intrinsic dimensions, and lazy loading).
 
-1. Add your image under `public/blog/` (example: `public/blog/api-rollout-phases.png`).
-2. Reference it with a site-relative path in markdown.
+1. Add your image under `src/assets/articles/` (example: `src/assets/articles/api-rollout-phases.webp`).
+2. Reference it with a relative path from `src/content/blog/`:
 
 ```md
-![API rollout phases](/blog/api-rollout-phases.webp)
+![API rollout phases](../../assets/articles/api-rollout-phases.webp)
 ```
 
 You can also use standard markdown syntax with a title:
 
 ```md
-![API rollout phases](/blog/api-rollout-phases.png "Phased rollout model")
+![API rollout phases](../../assets/articles/api-rollout-phases.webp "Phased rollout model")
 ```
 
-### Option 2: MDX with Astro image optimization
+### Option 2: MDX with Astro `<Image />`
 
-If you need Astro component features for inline content, use `.mdx` and `astro:assets`.
+If you need Astro component features for inline content, use `.mdx` (`@astrojs/mdx` is already configured) and `astro:assets`.
 
 ```mdx
 ---
@@ -200,14 +201,14 @@ draft: false
 ---
 
 import { Image } from 'astro:assets';
-import architectureDiagram from '../../assets/blog/api-rollout-phases.png';
+import architectureDiagram from '../../assets/articles/api-rollout-phases.png';
 
 <Image src={architectureDiagram} alt="API rollout phases" />
 ```
 
 ### Which one should you use?
 
-- Use `.md` + `public/blog/...` for most posts.
+- Use `.md` + `../../assets/articles/...` for most posts.
 - Use `.mdx` + `astro:assets` only when you need component-level control in the article body.
 
 ## Internal Links
@@ -218,9 +219,9 @@ Link to other posts or pages with site-relative URLs.
 Read the follow-up in [Observability for Event-Driven Systems](/articles/observability-for-event-driven-systems/).
 ```
 
-## Going Beyond Plain Markdown
+## Using MDX for Richer Posts
 
-If you want to use more of Astro than plain `.md` supports, switch individual articles to `.mdx` later. That would let you embed Astro components directly inside posts.
+`@astrojs/mdx` is already enabled in `astro.config.mjs`, so you can write `.mdx` posts whenever you want to embed Astro components directly inside articles.
 
 Good candidates for MDX enhancement:
 
@@ -230,23 +231,15 @@ Good candidates for MDX enhancement:
 - Embedded project cards or related-reading blocks.
 - Responsive figure components with captions.
 
-If you add MDX later, the ideal stack is:
-
-1. Install Astro MDX integration.
-2. Keep the same content collection schema.
-3. Add a small library of editorial components under `src/components/articles/`.
-4. Reserve MDX for posts that genuinely benefit from component composition.
+Reserve `.mdx` for posts that benefit from component composition; plain `.md` remains the simplest default.
 
 ## Optional Enhancements Worth Adding
 
-These are the next Astro features that would improve the blog the most:
+These are the next Astro features that could improve the blog:
 
-1. RSS feed generation for `/articles/`.
-2. MDX support for richer article layouts.
-3. Syntax highlighting customization with expressive code themes.
-4. Reading progress and table-of-contents generation from headings.
-5. Automatic related-post selection based on tags.
-6. Social OG image generation per post.
+1. Syntax highlighting customization with expressive code themes.
+2. Automatic related-post selection based on shared tags.
+3. Social OG image generation per post.
 
 ## Publishing Checklist
 

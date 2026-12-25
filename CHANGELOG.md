@@ -6,14 +6,45 @@ Related documentation:
 - [Project Overview & Setup Guide](./README.md)
 - [Blog Authoring & Content Guide](./BLOG_GUIDE.md)
  
-## [Unreleased]
+## [1.8.1] - 2026-12-25
+
+### Added
+- Published new engineering and security articles:
+  - AI token spend vs. lines of code productivity analysis
+  - Turning a Mac into a network threat sensor with Suricata IDS and EveBox
+  - Patching AI-discovered RCEs (`Java4Shell` and `NGINX2Root`)
+  - Wildcard DNS internals (`nip.io` and `sslip.io`)
+  - eBPF and Shirudo runtime security
+  - Defending static sites with non-recursive zip bombs
+  - The 2026 WebRTC third-party supply-chain skimmer wave (`QuickFetch`)
 
 ### Changed
 - Upgraded **Astro** to `7.4.13` (from `7.4.7`, direct range `^7.4.13`) along with `@astrojs/mdx` `8.1.6`, `@astrojs/markdown-remark` `7.3.10`, and `@astrojs/check` `0.9.12`.
-- Upgraded dependencies including `@lucide/astro` to `1.75.0`, `wrangler` to `4.165.0`, `typescript-eslint` to `8.73.0`, `postcss` to `8.5.33`, `autoprefixer` to `10.6.2`, `terser` to `5.51.2`, and `fuse.js` to `7.5.0`.
+- Upgraded dependencies including `@lucide/astro` to `1.77.0`, `wrangler` to `4.165.0`, `typescript-eslint` to `8.73.0`, `postcss` to `8.5.33`, `autoprefixer` to `10.7.0`, `terser` to `5.51.3`, and `fuse.js` to `7.5.0`.
+- Expanded *Moving from Stateful to Stateless: Scaling Your Web App with External Session Storage* with a cookie-based sticky sessions guide for containerized legacy apps, six Mermaid diagrams, and a 3-phase migration path.
+- Updated `README.md` and `BLOG_GUIDE.md` to reflect Astro `7.4`, Node.js `22+`, `src/content.config.ts`, `src/assets/articles/` inline image optimization, and enabled `@astrojs/mdx` support.
 
-### Fixed
-- Resolved `fast-xml-parser` vulnerability (`GHSA-474x-hrwr-fgx4`) with `fast-xml-parser@5.12.1` via `@astrojs/rss` update (0 `pnpm audit` vulnerabilities).
+### Security
+- Resolved `fast-xml-parser` vulnerability (`GHSA-474x-hrwr-fgx4`) with `fast-xml-parser@5.12.1` via `@astrojs/rss` update.
+- Remediated all 8 open GitHub Dependabot alerts and all 15 `pnpm audit` findings via `pnpm.overrides` in `package.json`:
+  - **`dompurify`**: Overridden to `^3.5.0` (`3.5.2`, fixes alert `#147`).
+  - **`minimatch`**: Overridden `@10` and `@11` lines to `^11.0.10` (`11.0.23`, fixes alert `#148`).
+  - **`cross-spawn`**: Overridden `@7` to `^7.1.1` (`7.1.2`, fixes alerts `#150`, `#151`).
+  - **`css-what`**: Overridden to `^8.1.0` (`8.1.0`, fixes alerts `#152`, `#153`, `#154`).
+  - **`domutils`**: Overridden to `^4.1.0` (`4.1.2`, fixes alert `#155`).
+  - **`css-select`**: Overridden to `^7.0.0` (`7.0.0`) for compatibility with `css-what@8.1.0` and `domutils@4.1.2` under `svgo`.
+  - **`ws`**: Overridden `@8` to `^8.23.0` (`8.23.4`, fixes `GHSA-37g9-w4hg-h9qr` under `wrangler > miniflare`).
+
+### Verification
+- `pnpm audit`: 0 known vulnerabilities.
+- `pnpm typecheck`: 0 errors, 0 warnings across 56 files.
+- `pnpm lint`: passed.
+- `pnpm test`: 7/7 tests passed.
+- `pnpm build`: 50 pages built cleanly.
+
+### Infrastructure
+- Bumped version to `1.8.1`.
+- Regenerated `pnpm-lock.yaml`.
 
 
 ## [1.8.0] - 2026-11-12
