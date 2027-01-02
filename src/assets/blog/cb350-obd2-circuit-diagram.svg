@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 700" width="1320" height="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <defs>
+    
+    <pattern id="grid-small" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#162238" stroke-width="0.7" />
+    </pattern>
+    <pattern id="grid-large" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#grid-small)" />
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#1e2f4d" stroke-width="1.2" />
+    </pattern>
+    <style>
+      .label-title { font-size: 13px; font-weight: 700; fill: #e2e8f0; letter-spacing: 0.5px; }
+      .label-sub { font-size: 10px; fill: #94a3b8; }
+      .pin-text { font-size: 10.5px; font-weight: 600; fill: #cbd5e1; }
+      .rail-label { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; }
+      .badge-text { font-size: 9.5px; font-weight: 700; }
+      .legend-text { font-size: 10.5px; fill: #94a3b8; }
+      .wire { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  
+  <rect width="1320" height="700" fill="#0b1120" />
+  <rect x="16" y="16" width="1288" height="668" rx="14" fill="url(#grid-large)" stroke="#334155" stroke-width="1.5" />
+
+  
+  <text x="44" y="46" font-size="16" font-weight="700" fill="#f1f5f9">HONDA CB350 / GB350 — ESP32-C3 CAN BRIDGE (DIRECT + DIVIDER + STATUS LEDS)</text>
+  <text x="1276" y="46" font-size="11" fill="#64748b" text-anchor="end">USB-C Powered (Laptop on Battery) · 500 kbps · 29-bit (0x18DB33F1 → 0x18DAF110)</text>
+
+  
+  
+  
+  <rect x="44" y="68" width="150" height="22" rx="5" fill="#2a121b" stroke="#f43f5e" stroke-width="1.2" />
+  <text x="119" y="83" class="rail-label" fill="#fb7185" text-anchor="middle">+5V RAIL (FROM USB)</text>
+  <line x1="44" y1="100" x2="1276" y2="100" stroke="#f43f5e" stroke-width="2.8" stroke-linecap="round" />
+
+  
+  
+  
+  <rect x="44" y="602" width="174" height="22" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="131" y="617" class="rail-label" fill="#cbd5e1" text-anchor="middle">COMMON GND (ALL TIED)</text>
+  <line x1="44" y1="590" x2="1276" y2="590" stroke="#94a3b8" stroke-width="2.8" stroke-linecap="round" />
+
+  
+  
+  
+  <rect x="52" y="346" width="144" height="170" rx="10" fill="#0f172a" fill-opacity="0.6" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" />
+  <text x="124" y="365" font-size="9.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">STATUS LEDS</text>
+
+  
+  <line class="wire" stroke="#ef4444" x1="184" y1="396" x2="208" y2="396" />
+  
+  <rect x="134" y="384" width="50" height="24" rx="4" fill="#1e1b18" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2" />
+  <path d="M 134 396 L 140 396 L 144 389 L 150 403 L 156 389 L 162 403 L 168 389 L 174 403 L 178 396 L 184 396" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="159" y="420" font-size="8.8" font-weight="700" fill="#fbbf24" text-anchor="middle">220Ω</text>
+  
+  <line class="wire" stroke="#ef4444" x1="112" y1="396" x2="134" y2="396" />
+  
+  <circle cx="96" cy="396" r="14" fill="#3b1116" stroke="#ef4444" stroke-width="1.6" />
+  <polygon points="103,389 103,403 91,396" fill="#ef4444" />
+  <line x1="90" y1="389" x2="90" y2="403" stroke="#fca5a5" stroke-width="2" />
+  <text x="96" y="422" font-size="8.5" font-weight="700" fill="#f87171" text-anchor="middle">RED</text>
+  
+  <line class="wire" stroke="#94a3b8" x1="66" y1="396" x2="82" y2="396" />
+
+  
+  <line class="wire" stroke="#22c55e" x1="184" y1="458" x2="208" y2="458" />
+  
+  <rect x="134" y="446" width="50" height="24" rx="4" fill="#1e1b18" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2" />
+  <path d="M 134 458 L 140 458 L 144 451 L 150 465 L 156 451 L 162 465 L 168 451 L 174 465 L 178 458 L 184 458" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="159" y="482" font-size="8.8" font-weight="700" fill="#fbbf24" text-anchor="middle">220Ω</text>
+  
+  <line class="wire" stroke="#22c55e" x1="112" y1="458" x2="134" y2="458" />
+  
+  <circle cx="96" cy="458" r="14" fill="#0d2b1b" stroke="#22c55e" stroke-width="1.6" />
+  <polygon points="103,451 103,465 91,458" fill="#22c55e" />
+  <line x1="90" y1="451" x2="90" y2="465" stroke="#86efac" stroke-width="2" />
+  <text x="96" y="484" font-size="8.5" font-weight="700" fill="#4ade80" text-anchor="middle">GREEN</text>
+  
+  <line class="wire" stroke="#94a3b8" x1="66" y1="458" x2="82" y2="458" />
+
+  
+  <line class="wire" stroke="#94a3b8" x1="66" y1="396" x2="66" y2="590" />
+  <circle cx="66" cy="458" r="3.5" fill="#94a3b8" />
+  <circle cx="66" cy="590" r="4" fill="#94a3b8" />
+
+  
+  <text x="124" y="506" font-size="8" fill="#94a3b8" text-anchor="middle">Flat side (−) → GND</text>
+
+  
+  
+  
+  <g transform="translate(208, 170)">
+    
+    <rect width="208" height="360" rx="14" fill="#131c2e" stroke="#64748b" stroke-width="2" />
+    
+    <rect x="74" y="-10" width="60" height="20" rx="4" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5" />
+    <rect x="84" y="-4" width="40" height="8" rx="2" fill="#1e293b" />
+    <text x="104" y="26" font-size="9" fill="#64748b" text-anchor="middle">USB-C TO LAPTOP</text>
+
+    
+    <rect x="34" y="42" width="140" height="44" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="104" y="61" class="label-title" text-anchor="middle">ESP32-C3</text>
+    <text x="104" y="76" class="label-sub" text-anchor="middle">SUPER MINI</text>
+
+    
+    <rect x="66" y="128" width="76" height="76" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+    <circle cx="78" cy="140" r="3" fill="#64748b" />
+    <text x="104" y="170" font-size="9" fill="#64748b" text-anchor="middle">RISC-V</text>
+
+    
+    <rect x="36" y="228" width="28" height="14" rx="3" fill="#cbd5e1" />
+    <circle cx="50" cy="235" r="3.5" fill="#1e293b" />
+    <text x="50" y="253" font-size="8" fill="#64748b" text-anchor="middle">RST</text>
+    <rect x="144" y="228" width="28" height="14" rx="3" fill="#cbd5e1" />
+    <circle cx="158" cy="235" r="3.5" fill="#1e293b" />
+    <text x="158" y="253" font-size="8" fill="#64748b" text-anchor="middle">BOOT</text>
+
+    
+    <rect x="53" y="286" width="102" height="42" rx="5" fill="#2d1a07" stroke="#b45309" stroke-width="1.2" />
+    <path d="M 63 318 L 63 296 L 79 296 L 79 318 L 95 318 L 95 296 L 111 296 L 111 318 L 127 318 L 127 296 L 143 296 L 143 318" fill="none" stroke="#f59e0b" stroke-width="2" />
+
+    
+    <circle cx="0" cy="70" r="5" fill="#0f172a" stroke="#f43f5e" stroke-width="2" />
+    <text x="12" y="74" class="pin-text" fill="#fb7185">5V</text>
+
+    <circle cx="0" cy="145" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+    <text x="12" y="149" class="pin-text">GND</text>
+
+    <circle cx="0" cy="226" r="5" fill="#0f172a" stroke="#ef4444" stroke-width="2" />
+    <text x="12" y="230" class="pin-text" fill="#f87171">GPIO 0</text>
+
+    <circle cx="0" cy="288" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2" />
+    <text x="12" y="292" class="pin-text" fill="#4ade80">GPIO 1</text>
+
+    
+    <circle cx="208" cy="95" r="5" fill="#0f172a" stroke="#f97316" stroke-width="2" />
+    <text x="196" y="99" class="pin-text" text-anchor="end">GPIO 7 (CS)</text>
+
+    <circle cx="208" cy="145" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2" />
+    <text x="196" y="149" class="pin-text" text-anchor="end">GPIO 6 (MOSI)</text>
+
+    <circle cx="208" cy="195" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+    <text x="196" y="199" class="pin-text" text-anchor="end">GPIO 5 (MISO)</text>
+
+    <circle cx="208" cy="245" r="5" fill="#0f172a" stroke="#eab308" stroke-width="2" />
+    <text x="196" y="249" class="pin-text" text-anchor="end">GPIO 4 (SCK)</text>
+  </g>
+
+  
+  
+  
+  <rect x="512" y="328" width="212" height="156" rx="10" fill="#0f172a" fill-opacity="0.55" stroke="#334155" stroke-width="1" stroke-dasharray="4,4" />
+  <text x="618" y="346" font-size="9.5" font-weight="700" fill="#38bdf8" text-anchor="middle">MISO DIVIDER (5V → ~3.33V)</text>
+
+  
+  <line class="wire" stroke="#f97316" x1="416" y1="265" x2="760" y2="265" /> 
+  <text x="588" y="257" font-size="9.5" font-weight="700" fill="#fb923c" text-anchor="middle">CS · DIRECT</text>
+
+  <line class="wire" stroke="#22c55e" x1="416" y1="315" x2="760" y2="315" /> 
+  <text x="588" y="307" font-size="9.5" font-weight="700" fill="#4ade80" text-anchor="middle">MOSI → SI · DIRECT</text>
+
+  
+  <path class="wire" stroke="#eab308" d="M 416 415 L 472 415 L 472 512 L 714 512 L 714 415 L 760 415" />
+  <text x="593" y="504" font-size="9.5" font-weight="700" fill="#facc15" text-anchor="middle">SCK · DIRECT</text>
+
+  
+  <line class="wire" stroke="#38bdf8" x1="416" y1="365" x2="558" y2="365" /> 
+  <line class="wire" stroke="#38bdf8" x1="558" y1="365" x2="598" y2="365" /> 
+  <line class="wire" stroke="#38bdf8" x1="666" y1="365" x2="760" y2="365" /> 
+
+  
+  <rect x="596" y="352" width="72" height="26" rx="5" fill="#1e1b18" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2" />
+  <path d="M 598 365 L 606 365 L 611 357 L 619 373 L 627 357 L 635 373 L 643 357 L 651 373 L 656 365 L 666 365" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" />
+  <text x="632" y="392" font-size="10" font-weight="700" fill="#fbbf24" text-anchor="middle">10 kΩ</text>
+
+  
+  <line class="wire" stroke="#94a3b8" x1="558" y1="365" x2="558" y2="394" />
+  <rect x="545" y="394" width="26" height="68" rx="5" fill="#1e1b18" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2" />
+  <path d="M 558 394 L 558 402 L 550 407 L 566 415 L 550 423 L 566 431 L 550 439 L 566 447 L 558 452 L 558 462" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" />
+  <line class="wire" stroke="#94a3b8" x1="558" y1="462" x2="558" y2="590" />
+  <text x="581" y="432" font-size="10" font-weight="700" fill="#fbbf24" text-anchor="start">20 kΩ</text>
+
+  
+  <circle cx="558" cy="365" r="5" fill="#38bdf8" stroke="#0b1120" stroke-width="1.5" />
+  <circle cx="558" cy="590" r="4" fill="#94a3b8" />
+
+  
+  
+  
+  <g transform="translate(760, 170)">
+    <rect width="230" height="360" rx="12" fill="#231245" stroke="#a855f7" stroke-width="2" />
+    
+    <circle cx="14" cy="14" r="5" fill="#0b1120" stroke="#e2e8f0" stroke-width="1.5" />
+    <circle cx="216" cy="14" r="5" fill="#0b1120" stroke="#e2e8f0" stroke-width="1.5" />
+    <circle cx="14" cy="346" r="5" fill="#0b1120" stroke="#e2e8f0" stroke-width="1.5" />
+    <circle cx="216" cy="346" r="5" fill="#0b1120" stroke="#e2e8f0" stroke-width="1.5" />
+
+    
+    <rect x="28" y="26" width="174" height="40" rx="6" fill="#1b0d36" stroke="#c084fc" stroke-width="1" />
+    <text x="115" y="44" class="label-title" font-size="12" text-anchor="middle">MCP2515 + TJA1050</text>
+    <text x="115" y="58" class="label-sub" font-size="9.5" text-anchor="middle">CAN MODULE · 8.000 MHz</text>
+
+    
+    <rect x="132" y="96" width="60" height="24" rx="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+    <text x="162" y="112" font-size="8.5" font-weight="700" fill="#1e293b" text-anchor="middle">8.000M</text>
+
+    
+    <rect x="76" y="142" width="76" height="54" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1.2" />
+    <text x="114" y="166" font-size="9" font-weight="700" fill="#cbd5e1" text-anchor="middle">MCP2515</text>
+    <text x="114" y="180" font-size="7.5" fill="#94a3b8" text-anchor="middle">SPI CAN CTRL</text>
+
+    
+    <rect x="30" y="294" width="170" height="36" rx="5" fill="#3a1f05" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,2" />
+    <text x="115" y="310" class="badge-text" fill="#fbbf24" text-anchor="middle">J1 (120Ω): REMOVE / OPEN</text>
+    <text x="115" y="322" font-size="8.5" fill="#fde68a" text-anchor="middle">Bike CAN bus already terminated</text>
+
+    
+    <circle cx="96" cy="0" r="5" fill="#0f172a" stroke="#f43f5e" stroke-width="2" />
+    <text x="96" y="18" class="pin-text" font-size="9.5" fill="#fb7185" text-anchor="middle">VCC (5V)</text>
+
+    <circle cx="115" cy="360" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+    <text x="115" y="346" class="pin-text" font-size="9.5" text-anchor="middle">GND</text>
+
+    
+    <circle cx="0" cy="95" r="5" fill="#0f172a" stroke="#f97316" stroke-width="2" />
+    <text x="12" y="99" class="pin-text">CS</text>
+
+    <circle cx="0" cy="145" r="5" fill="#0f172a" stroke="#22c55e" stroke-width="2" />
+    <text x="12" y="149" class="pin-text">SI (MOSI)</text>
+
+    <circle cx="0" cy="195" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+    <text x="12" y="199" class="pin-text">SO (MISO)</text>
+
+    <circle cx="0" cy="245" r="5" fill="#0f172a" stroke="#eab308" stroke-width="2" />
+    <text x="12" y="249" class="pin-text">SCK</text>
+
+    
+    <circle cx="0" cy="276" r="4.5" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+    <text x="12" y="280" font-size="9" fill="#64748b">INT (NC)</text>
+    <g transform="translate(-14, 276)">
+      <circle r="6" fill="#2d1a07" stroke="#f59e0b" stroke-width="1.2" />
+      <path d="M -2.5 -2.5 L 2.5 2.5 M 2.5 -2.5 L -2.5 2.5" stroke="#f59e0b" stroke-width="1.2" />
+    </g>
+
+    
+    <rect x="196" y="142" width="34" height="106" rx="4" fill="#065f46" stroke="#10b981" stroke-width="1.5" />
+    <circle cx="213" cy="170" r="9" fill="#047857" stroke="#6ee7b7" stroke-width="1.2" />
+    <line x1="207" y1="164" x2="219" y2="176" stroke="#d1fae5" stroke-width="1.5" />
+    <text x="188" y="174" class="pin-text" font-size="11" fill="#ec4899" text-anchor="end">H</text>
+
+    <circle cx="213" cy="220" r="9" fill="#047857" stroke="#6ee7b7" stroke-width="1.2" />
+    <line x1="207" y1="214" x2="219" y2="226" stroke="#d1fae5" stroke-width="1.5" />
+    <text x="188" y="224" class="pin-text" font-size="11" fill="#2dd4bf" text-anchor="end">L</text>
+
+    <circle cx="230" cy="170" r="5" fill="#0f172a" stroke="#ec4899" stroke-width="2" />
+    <circle cx="230" cy="220" r="5" fill="#0f172a" stroke="#2dd4bf" stroke-width="2" />
+  </g>
+
+  
+  
+  
+  <g transform="translate(1086, 230)">
+    <rect width="174" height="240" rx="12" fill="#131c2e" stroke="#64748b" stroke-width="2" />
+    <text x="87" y="28" class="label-title" font-size="11.5" text-anchor="middle">16-PIN OBD-II</text>
+    <text x="87" y="42" class="label-sub" font-size="9.5" text-anchor="middle">FROM 6-PIN ADAPTER</text>
+
+    
+    <polygon points="36,58 138,58 126,90 48,90" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+    <text x="87" y="78" font-size="8.5" fill="#94a3b8" text-anchor="middle">FEMALE DLC</text>
+
+    
+    <circle cx="0" cy="110" r="5" fill="#0f172a" stroke="#ec4899" stroke-width="2" />
+    <text x="12" y="114" class="pin-text" fill="#f472b6">Pin 6 · CAN_H</text>
+
+    <circle cx="0" cy="160" r="5" fill="#0f172a" stroke="#2dd4bf" stroke-width="2" />
+    <text x="12" y="164" class="pin-text" fill="#5eead4">Pin 14 · CAN_L</text>
+
+    <circle cx="0" cy="208" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+    <text x="12" y="212" class="pin-text">Pin 5 · GND</text>
+
+    
+    <circle cx="174" cy="110" r="4" fill="#0f172a" stroke="#ef4444" stroke-width="1.5" />
+    <text x="164" y="114" font-size="9" fill="#f87171" text-anchor="end">P16 +12V</text>
+    <g transform="translate(186, 110)">
+      <circle r="6" fill="#3b1116" stroke="#ef4444" stroke-width="1.2" />
+      <path d="M -2.5 -2.5 L 2.5 2.5 M 2.5 -2.5 L -2.5 2.5" stroke="#ef4444" stroke-width="1.2" />
+    </g>
+
+    <circle cx="174" cy="144" r="4" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+    <text x="164" y="148" font-size="9" fill="#94a3b8" text-anchor="end">P7 K-Line</text>
+    <g transform="translate(186, 144)">
+      <circle r="6" fill="#2d1a07" stroke="#f59e0b" stroke-width="1.2" />
+      <path d="M -2.5 -2.5 L 2.5 2.5 M 2.5 -2.5 L -2.5 2.5" stroke="#f59e0b" stroke-width="1.2" />
+    </g>
+  </g>
+
+  
+  
+  
+  
+  <path class="wire" stroke="#f43f5e" d="M 208 240 L 178 240 L 178 100" />
+  <circle cx="178" cy="100" r="4" fill="#f43f5e" />
+
+  <path class="wire" stroke="#f43f5e" d="M 856 170 L 856 100" />
+  <circle cx="856" cy="100" r="4" fill="#f43f5e" />
+
+  
+  <path class="wire" stroke="#94a3b8" d="M 208 315 L 44 315 L 44 590" />
+  <circle cx="44" cy="590" r="4" fill="#94a3b8" />
+
+  <path class="wire" stroke="#94a3b8" d="M 875 530 L 875 590" />
+  <circle cx="875" cy="590" r="4" fill="#94a3b8" />
+
+  <path class="wire" stroke="#94a3b8" d="M 1086 438 L 1062 438 L 1062 590" />
+  <circle cx="1062" cy="590" r="4" fill="#94a3b8" />
+
+  
+  <line class="wire" stroke="#ec4899" x1="990" y1="340" x2="1086" y2="340" /> 
+  <text x="1038" y="332" font-size="9.5" font-weight="700" fill="#f472b6" text-anchor="middle">CAN_H</text>
+
+  <line class="wire" stroke="#2dd4bf" x1="990" y1="390" x2="1086" y2="390" /> 
+  <text x="1038" y="382" font-size="9.5" font-weight="700" fill="#5eead4" text-anchor="middle">CAN_L</text>
+
+  
+  
+  
+  <g transform="translate(44, 650)">
+    <line x1="0" y1="0" x2="20" y2="0" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" />
+    <text x="26" y="4" class="legend-text">+5V</text>
+
+    <line x1="74" y1="0" x2="94" y2="0" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+    <text x="100" y="4" class="legend-text">GND</text>
+
+    <line x1="146" y1="0" x2="166" y2="0" stroke="#f97316" stroke-width="3" stroke-linecap="round" />
+    <text x="172" y="4" class="legend-text">CS</text>
+
+    <line x1="212" y1="0" x2="232" y2="0" stroke="#22c55e" stroke-width="3" stroke-linecap="round" />
+    <text x="238" y="4" class="legend-text">MOSI / SI</text>
+
+    <line x1="322" y1="0" x2="342" y2="0" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+    <text x="348" y="4" class="legend-text">MISO (10k/20k)</text>
+
+    <line x1="464" y1="0" x2="484" y2="0" stroke="#eab308" stroke-width="3" stroke-linecap="round" />
+    <text x="490" y="4" class="legend-text">SCK</text>
+
+    <line x1="540" y1="0" x2="560" y2="0" stroke="#ec4899" stroke-width="3" stroke-linecap="round" />
+    <text x="566" y="4" class="legend-text">CAN_H (P6)</text>
+
+    <line x1="658" y1="0" x2="678" y2="0" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" />
+    <text x="684" y="4" class="legend-text">CAN_L (P14)</text>
+
+    <circle cx="790" cy="0" r="5" fill="#3b1116" stroke="#ef4444" stroke-width="1.4" />
+    <text x="802" y="4" class="legend-text">GPIO 0: Red LED (220Ω)</text>
+
+    <circle cx="972" cy="0" r="5" fill="#0d2b1b" stroke="#22c55e" stroke-width="1.4" />
+    <text x="984" y="4" class="legend-text">GPIO 1: Green LED (220Ω)</text>
+
+    <circle cx="1174" cy="0" r="5" fill="#3b1116" stroke="#ef4444" stroke-width="1.2" />
+    <path d="M 1172 -2 L 1176 2 M 1176 -2 L 1172 2" stroke="#ef4444" stroke-width="1.2" />
+    <text x="1186" y="4" class="legend-text">NC</text>
+  </g>
+</svg>
